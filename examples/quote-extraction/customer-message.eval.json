@@ -1,0 +1,37 @@
+{
+  "name": "customer-message",
+  "description": "Write the short message that goes to the customer with the quote.",
+  "system": "Write a friendly two-sentence message to the customer that summarizes the quote. Plain text, no markdown. Always state the total.",
+  "prompt": "Customer: {{customer}}\nQuote: {{input}}",
+  "expect": [
+    { "type": "notContains", "value": "As an AI", "ignoreCase": true },
+    { "type": "regex", "pattern": "^[^#*]+$", "label": "plain text" }
+  ],
+  "cases": [
+    {
+      "id": "message-en",
+      "tags": ["en"],
+      "vars": { "customer": "Maria Lopez" },
+      "input": "Kitchen faucet 85 USD; labor 2 h x 40 USD. Total 165 USD.",
+      "expect": [
+        { "type": "contains", "value": "Maria" },
+        {
+          "type": "numeric",
+          "pattern": "(?:total|Total)\\D*(\\d+(?:\\.\\d+)?)",
+          "expected": 165,
+          "label": "states the total"
+        }
+      ]
+    },
+    {
+      "id": "message-es",
+      "tags": ["es"],
+      "vars": { "customer": "Carlos Gómez" },
+      "input": "Pintura de 3 ambientes 135.000 ARS; materiales 38.500 ARS. Total 173.500 ARS.",
+      "expect": [
+        { "type": "contains", "value": "Carlos" },
+        { "type": "contains", "value": "173.500" }
+      ]
+    }
+  ]
+}

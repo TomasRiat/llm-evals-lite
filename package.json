@@ -1,0 +1,83 @@
+{
+  "name": "llm-evals-lite",
+  "version": "0.1.0",
+  "description": "A tiny, provider-agnostic eval runner for LLM tasks: JSON/TS test cases, zod schemas, numeric tolerances, LLM-as-judge and a CI-friendly CLI.",
+  "keywords": [
+    "llm",
+    "evals",
+    "evaluation",
+    "testing",
+    "anthropic",
+    "openai",
+    "zod",
+    "cli"
+  ],
+  "author": "Tomás Riat",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TomasRiat/llm-evals-lite.git"
+  },
+  "homepage": "https://github.com/TomasRiat/llm-evals-lite#readme",
+  "bugs": "https://github.com/TomasRiat/llm-evals-lite/issues",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "llm-evals": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "example": "node dist/cli/index.js run \"examples/quote-extraction/*.eval.*\" --provider mock --mock examples/quote-extraction/mock/baseline.json --judge mock --min-pass-rate 0.8 --out reports/baseline.json",
+    "example:candidate": "node dist/cli/index.js run \"examples/quote-extraction/*.eval.*\" --provider mock --mock examples/quote-extraction/mock/candidate.json --judge mock --min-pass-rate 0.8 --out reports/candidate.json",
+    "example:compare": "npm run example && npm run example:candidate && node dist/cli/index.js compare reports/baseline.json reports/candidate.json",
+    "prepublishOnly": "npm run typecheck && npm run lint && npm test && npm run build",
+    "prepare": "npm run build"
+  },
+  "dependencies": {
+    "tinyglobby": "^0.2.17",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "@anthropic-ai/sdk": ">=1.0.0",
+    "openai": ">=6.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@anthropic-ai/sdk": {
+      "optional": true
+    },
+    "openai": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.0.0",
+    "openai": "^7.74.1",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  }
+}

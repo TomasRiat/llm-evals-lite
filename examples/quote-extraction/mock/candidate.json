@@ -1,0 +1,87 @@
+{
+  "model": "mock-small",
+  "price": { "inputPerMTok": 0.1, "outputPerMTok": 0.5 },
+  "rules": [
+    {
+      "caseId": "plumbing-faucet",
+      "latencyMs": 210,
+      "response": {
+        "customer": "Maria Lopez",
+        "currency": "USD",
+        "items": [
+          { "description": "Kitchen faucet", "quantity": 1, "unitPrice": 85 },
+          { "description": "Labor", "quantity": 2, "unitPrice": 40 }
+        ],
+        "discountPercent": null,
+        "total": 165
+      }
+    },
+    {
+      "caseId": "electrical-panels",
+      "latencyMs": 240,
+      "response": {
+        "customer": "Jim's Bakery",
+        "currency": "USD",
+        "items": [
+          { "description": "LED panel", "quantity": 6, "unitPrice": 32.5 },
+          { "description": "Breaker 20 A", "quantity": 1, "unitPrice": 48 },
+          { "description": "Call-out fee", "quantity": 1, "unitPrice": 60 }
+        ],
+        "discountPercent": null,
+        "total": 303
+      }
+    },
+    {
+      "caseId": "painting-es",
+      "latencyMs": 230,
+      "response": {
+        "customer": "Carlos Gómez",
+        "currency": "ARS",
+        "items": [
+          { "description": "Pintar ambiente", "quantity": 3, "unitPrice": 45000 },
+          { "description": "Materiales", "quantity": 1, "unitPrice": 38500 }
+        ],
+        "discountPercent": null,
+        "total": 173500
+      }
+    },
+    {
+      "caseId": "roof-no-price",
+      "latencyMs": 190,
+      "response": {
+        "customer": "Ana Silva",
+        "currency": "USD",
+        "items": [{ "description": "Roof leak inspection", "quantity": 1, "unitPrice": 120 }],
+        "discountPercent": null,
+        "total": 120
+      }
+    },
+    {
+      "caseId": "cleaning-discount",
+      "latencyMs": 220,
+      "response": {
+        "customer": "Dr. Patel",
+        "currency": "USD",
+        "items": [{ "description": "Deep clean, 3-bedroom", "quantity": 1, "unitPrice": 220 }],
+        "discountPercent": 10,
+        "total": 198
+      }
+    },
+    {
+      "caseId": "message-en",
+      "latencyMs": 150,
+      "response": "Hi Maria, your quote for the faucet and labor is ready. Total: 165 USD."
+    },
+    {
+      "caseId": "message-es",
+      "latencyMs": 160,
+      "response": "Hola Carlos, ya tenés el presupuesto de pintura con materiales. Total: 173.500 ARS."
+    },
+    {
+      "purpose": "judge",
+      "caseId": "plumbing-faucet",
+      "latencyMs": 150,
+      "response": { "score": 0.85, "reason": "Descriptions are short and accurate." }
+    }
+  ]
+}
