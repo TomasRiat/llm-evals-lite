@@ -328,4 +328,4 @@ Para probarlo sin API key: `npm install` y después `npm run example:compare`.
 
 ## License
 
-[MIT](LICENSE) © Tomás Riat
+[MIT](LICENSE) © Tomas Riat
